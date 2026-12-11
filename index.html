@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procky</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #8b7cff;
+}
+
+.status {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+main {
+    max-width: 850px;
+    margin: 120px auto;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 65px);
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #8b7cff;
+}
+
+.description {
+    color: #9ca3af;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.search-box {
+    display: flex;
+    background: #151a2a;
+    border: 1px solid #30364c;
+    padding: 8px;
+    border-radius: 15px;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.search-box button {
+    background: #7865ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #6450e8;
+}
+
+.notice {
+    margin-top: 22px;
+    color: #717b91;
+    font-size: 13px;
+}
+
+#preview {
+    display: none;
+    margin-top: 35px;
+    text-align: left;
+}
+
+#preview iframe {
+    width: 100%;
+    height: 550px;
+    background: white;
+    border: 1px solid #30364c;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #626b80;
+    padding: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    main {
+        margin-top: 75px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Procky.</div>
+    <div class="status">Web interface</div>
+</header>
+
+<main>
+    <h1>Browse with <span>Procky.</span></h1>
+
+    <p class="description">
+        Enter a website address below to preview it.
+    </p>
+
+    <form class="search-box" id="searchForm">
+        <input
+            type="text"
+            id="urlInput"
+            placeholder="Enter a website URL..."
+            autocomplete="url"
+            required
+        >
+
+        <button type="submit">Go →</button>
+    </form>
+
+    <p class="notice">
+        Website preview only. Some websites block embedded viewing.
+    </p>
+
+    <section id="preview">
+        <h3 id="previewTitle" style="margin-bottom:15px;">
+            Website Preview
+        </h3>
+
+        <iframe
+            id="browser"
+            title="Website preview"
+            sandbox="allow-scripts allow-forms allow-same-origin"
+            referrerpolicy="no-referrer">
+        </iframe>
+    </section>
+</main>
+
+<footer>
+    © 2026 Procky. All rights reserved.
+</footer>
+
+<script>
+const form = document.getElementById("searchForm");
+const input = document.getElementById("urlInput");
+const preview = document.getElementById("preview");
+const browser = document.getElementById("browser");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let address = input.value.trim();
+
+    if (!address) return;
+
+    if (!/^https?:\/\//i.test(address)) {
+        address = "https://" + address;
+    }
+
+    try {
+        const url = new URL(address);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error("Invalid protocol");
+        }
+
+        browser.src = url.href;
+        preview.style.display = "block";
+
+        document.getElementById("previewTitle").textContent =
+            "Preview: " + url.hostname;
+
+    } catch (error) {
+        alert("Please enter a valid website address.");
+    }
+});
+</script>
+
+</body>
+</html>
